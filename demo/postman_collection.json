@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "API Livre - CRUD",
+    "description": "Collection pour tester les endpoints CRUD de l'entité Livre",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Récupérer tous les livres",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/livres",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "livres"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Créer un nouveau livre",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titre\": \"Le Seigneur des Anneaux\",\n  \"auteur\": \"J.R.R. Tolkien\",\n  \"isbn\": \"978-2-253-04940-9\",\n  \"description\": \"Une épopée fantastique incontournable\",\n  \"prix\": 25.99,\n  \"anneePublication\": 1954\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/livres",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "livres"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Créer un deuxième livre",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titre\": \"1984\",\n  \"auteur\": \"George Orwell\",\n  \"isbn\": \"978-2-07-036822-8\",\n  \"description\": \"Un roman dystopique sur un régime totalitaire\",\n  \"prix\": 18.50,\n  \"anneePublication\": 1949\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/livres",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "livres"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Récupérer un livre par ID (ID: 1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/livres/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "livres", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Récupérer un livre inexistant (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/livres/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "livres", "999"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - Mettre à jour un livre (ID: 1)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titre\": \"Le Seigneur des Anneaux - Édition Spéciale\",\n  \"auteur\": \"J.R.R. Tolkien\",\n  \"isbn\": \"978-2-253-04940-9\",\n  \"description\": \"Une épopée fantastique incontournable - Édition révisée\",\n  \"prix\": 29.99,\n  \"anneePublication\": 1954\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/livres/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "livres", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - Mettre à jour un livre inexistant (404)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titre\": \"Livre inexistant\",\n  \"auteur\": \"Auteur inconnu\",\n  \"isbn\": \"000-0-000-00000-0\",\n  \"description\": \"Ce livre n'existe pas\",\n  \"prix\": 0.00,\n  \"anneePublication\": 2000\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/livres/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "livres", "999"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE - Supprimer un livre (ID: 2)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/livres/2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "livres", "2"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE - Supprimer un livre inexistant (404)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/livres/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "livres", "999"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Vérifier les livres restants",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/livres",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "livres"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
